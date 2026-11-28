@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/monitor-legal", "destination": "/api/monitor-legal" },
+    { "source": "/live-news.json", "destination": "/public/live-news.json" },
+    { "source": "/(.*)", "destination": "/public/index.html" }
+  ]
+}
