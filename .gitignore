@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel_token
+*.key
+dist-root
+sync-all-github.js
+
