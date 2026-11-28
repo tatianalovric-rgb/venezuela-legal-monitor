@@ -26,7 +26,7 @@
                 </div>
                 <div>
                     <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Monitor Legal Venezuela</h1>
-                    <p class="text-xs text-slate-400">Gacetas Oficiales sintetizadas y buscador de leyes en vivo</p>
+                    <p class="text-xs text-slate-400">Gacetas Oficiales sintetizadas y fuentes directas del Estado</p>
                 </div>
             </div>
             <div class="flex items-center gap-3 self-end sm:self-auto">
@@ -146,10 +146,15 @@
         <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in duration-150">
             <!-- Modal Header -->
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
-                <div>
+                <div class="flex-1 pr-4">
                     <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full">Categoría</span>
-                    <h3 id="modalTitle" class="text-lg font-bold text-white mt-1">Número de Gaceta</h3>
-                    <p id="modalDate" class="text-xs text-slate-400">Fecha de Publicación</p>
+                    <div class="flex items-center gap-3 mt-1.5">
+                        <h3 id="modalTitle" class="text-lg font-bold text-white font-mono">Número de Gaceta</h3>
+                        <button onclick="copiarGacetaModal()" title="Copiar número" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-2 py-0.5 rounded border border-slate-700 transition flex items-center gap-1">
+                            <span id="copyBtnText">📋 Copiar</span>
+                        </button>
+                    </div>
+                    <p id="modalDate" class="text-xs text-slate-400 mt-0.5">Fecha de Publicación</p>
                 </div>
                 <button onclick="cerrarModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -183,13 +188,33 @@
                     <span class="text-[11px] font-bold uppercase text-rose-700 block mb-1">Riesgos y Sanciones por Incumplimiento</span>
                     <p id="modalSanciones" class="text-xs text-rose-900"></p>
                 </div>
+
+                <!-- Fuentes Oficiales Verificadas -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold uppercase text-slate-600 block mb-2">Consultar en Portales Oficiales del Estado</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <a href="https://spgoin.imprentanacional.gob.ve/" target="_blank" class="p-2.5 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 flex items-center gap-2 text-slate-800 transition">
+                            <span class="text-base">🏛️</span>
+                            <div>
+                                <strong class="block leading-tight">Imprenta Nacional</strong>
+                                <span class="text-[10px] text-slate-400">spgoin.imprentanacional.gob.ve</span>
+                            </div>
+                        </a>
+                        <a href="http://historico.tsj.gob.ve/gaceta/gaceta_oficial.asp" target="_blank" class="p-2.5 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 flex items-center gap-2 text-slate-800 transition">
+                            <span class="text-base">⚖️</span>
+                            <div>
+                                <strong class="block leading-tight">Histórico TSJ Gacetas</strong>
+                                <span class="text-[10px] text-slate-400">historico.tsj.gob.ve</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <!-- Modal Footer -->
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-between items-center">
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
                 <a id="modalPdfLink" href="#" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 px-4 py-2 rounded-xl transition shadow-sm">
-                    <span>Ver Fuente Oficial / Gaceta</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    <span id="modalPdfLabel">Ir a Portal Oficial del Ente ↗</span>
                 </a>
                 <button onclick="cerrarModal()" class="text-xs font-medium text-slate-600 hover:text-slate-900 px-4 py-2 rounded-lg hover:bg-slate-200 transition">
                     Cerrar
@@ -205,7 +230,6 @@
 
     <!-- Script de Datos y Lógica de Búsqueda Inteligente -->
     <script>
-        // Dataset base integrado para funcionamiento 100% garantizado en cualquier entorno
         const EMBEDDED_DATASET = [
   {
     "numero": "G.O. Ext. 6.806",
@@ -237,7 +261,8 @@
       "aQuienAfecta": "Todas las empresas privadas, consorcios y personas jurídicas en Venezuela con trabajadores dependientes.",
       "impactoEconomico": "Incremento directo del 9% en costos patronales mensuales de nómina sin topes históricos del IVSS.",
       "sancionesRiesgos": "Multas del 1000% del tributo omitido, intereses moratorios y riesgo de clausura temporal del establecimiento."
-    }
+    },
+    "sourceUrl": "https://spgoin.imprentanacional.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.755",
@@ -269,7 +294,8 @@
       "aQuienAfecta": "Comercios, industrias, prestadores de servicios y sucursales en cualquier municipio del país.",
       "impactoEconomico": "Tope impositivo municipal y reducción en costos anuales de renovación de patentes comerciales.",
       "sancionesRiesgos": "Inaplicabilidad de ordenanzas que cobren por encima del tope y acciones de amparo tributario ante el TSJ."
-    }
+    },
+    "sourceUrl": "http://www.asambleanacional.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.687",
@@ -300,7 +326,8 @@
       "aQuienAfecta": "Consumidores y empresas que paguen o cobren en divisas en efectivo o transferencias del exterior.",
       "impactoEconomico": "Encarecimiento del 3% en operaciones comerciales en divisas y costos de actualización de sistemas POS.",
       "sancionesRiesgos": "Multas por falta de percepción, cierre de locales y reparos en declaraciones del IVA."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "G.O. 42.895",
@@ -331,7 +358,8 @@
       "aQuienAfecta": "Empresas y corporaciones designadas formalmente como Sujetos Pasivos Especiales.",
       "impactoEconomico": "Exige administración rigurosa de flujo de caja y tesorería cada 15 días.",
       "sancionesRiesgos": "Bloqueo automático del RIF en el sistema del SENIAT y multas automáticas en UT/moneda BCV."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.805",
@@ -363,7 +391,8 @@
       "aQuienAfecta": "Trabajadores del sector público y privado y patronos a nivel nacional.",
       "impactoEconomico": "Ajuste quincenal de nómina según las fluctuaciones de la tasa cambiaria del BCV.",
       "sancionesRiesgos": "Denuncias ante inspectorías del trabajo por cálculo a tasas no oficiales o falta de pago oportuno."
-    }
+    },
+    "sourceUrl": "http://www.mpppst.gob.ve/"
   },
   {
     "numero": "G.O. 42.894",
@@ -394,7 +423,8 @@
       "aQuienAfecta": "Todas las empresas privadas y mixtas con trabajadores en nómina.",
       "impactoEconomico": "Gastos operativos de asesoría legal laboral y regularización de aportes parafiscales.",
       "sancionesRiesgos": "Impedimento para contratar con el Estado, exportar o realizar trámites bancarios oficiales."
-    }
+    },
+    "sourceUrl": "http://www.mpppst.gob.ve/"
   },
   {
     "numero": "G.O. 42.893",
@@ -425,7 +455,8 @@
       "aQuienAfecta": "Accionistas, juntas directivas, abogados corporativos y comisarios mercantiles.",
       "impactoEconomico": "Ahorro de gestoría física y rapidez en formalización corporativa.",
       "sancionesRiesgos": "Inadmisibilidad de documentos con inconsistencias biométricas o RIF vencido."
-    }
+    },
+    "sourceUrl": "https://www.saren.gob.ve/"
   },
   {
     "numero": "G.O. 42.860",
@@ -456,7 +487,8 @@
       "aQuienAfecta": "Ciudadanos, extranjeros residentes y ejecutivos foráneos contratados por empresas nacionales.",
       "impactoEconomico": "Costo arancelario en moneda extranjera convertible y planificación de permisos de trabajo.",
       "sancionesRiesgos": "Vencimiento de estatus migratorio y multas por contratación de personal no regularizado."
-    }
+    },
+    "sourceUrl": "http://www.saime.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.668",
@@ -488,7 +520,8 @@
       "aQuienAfecta": "Personas y empresas que otorguen documentos, contratos de arrendamiento, hipotecas o poderes.",
       "impactoEconomico": "Aumento en los costos notariales de formalización y protocolización de contratos.",
       "sancionesRiesgos": "Rechazo de documentos con valor declarado por debajo de tablas de valoración referenciales."
-    }
+    },
+    "sourceUrl": "https://www.saren.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.818",
@@ -520,7 +553,8 @@
       "aQuienAfecta": "Empresas importadoras, agentes aduanales, ensambladoras e industrias manufactureras.",
       "impactoEconomico": "Pago de aranceles regulares para bienes con producción local y reducción de ventajas de courier.",
       "sancionesRiesgos": "Retención de mercancía en aduana, multas arancelarias por declaración inexacta y pago retroactivo de IVA."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.745",
@@ -551,7 +585,8 @@
       "aQuienAfecta": "Empresas contratistas, socios comerciales, bancos y administradores corporativos.",
       "impactoEconomico": "Necesidad urgente de auditar procedencia de activos, capitales de socios y proveedores.",
       "sancionesRiesgos": "Pérdida irreversible de la titularidad de activos mercantiles, cuentas y propiedades."
-    }
+    },
+    "sourceUrl": "http://www.asambleanacional.gob.ve/"
   },
   {
     "numero": "G.O. 41.624",
@@ -582,7 +617,8 @@
       "aQuienAfecta": "Todos los comercios, prestadores de servicios, bancos y consumidores del territorio nacional.",
       "impactoEconomico": "Obligación de facturar al tipo de cambio BCV del día; brechas cambiarias con mercado no oficial.",
       "sancionesRiesgos": "Sanciones de SUNDDE por cobro a tasa distinta a la del BCV, con multas y clausuras comerciales."
-    }
+    },
+    "sourceUrl": "https://www.bcv.org.ve/"
   },
   {
     "numero": "G.O. 41.742",
@@ -614,7 +650,8 @@
       "aQuienAfecta": "Empresas comerciales e industriales que soliciten préstamos a la banca venezolana.",
       "impactoEconomico": "Obliga a que la rentabilidad del negocio supere la tasa de devaluación para pagar la deuda.",
       "sancionesRiesgos": "Ejecución de hipotecas y prendas bancarias ante retrasos de amortización de la UVC."
-    }
+    },
+    "sourceUrl": "http://www.sudeban.gob.ve/"
   },
   {
     "numero": "G.O. 42.813",
@@ -645,7 +682,8 @@
       "aQuienAfecta": "Empresas de delivery, cadenas de comida rápida, farmacias y comercios con repartidores propios.",
       "impactoEconomico": "Costos de tramitación de concesión postal y pago de canon sobre facturación de envíos.",
       "sancionesRiesgos": "Prohibición de operar plataformas tecnológicas y retención de vehículos por falta de permiso."
-    }
+    },
+    "sourceUrl": "http://www.ipostel.gob.ve/"
   },
   {
     "numero": "G.O. Ext. 6.833",
@@ -675,7 +713,8 @@
       "aQuienAfecta": "Organizaciones no gubernamentales, fundaciones benéficas y donantes extranjeros.",
       "impactoEconomico": "Costos legales de adecuación estatutaria y presentación de balances ante ministerios.",
       "sancionesRiesgos": "Cancelación definitiva de la personalidad jurídica y bloqueo de cuentas bancarias."
-    }
+    },
+    "sourceUrl": "http://www.asambleanacional.gob.ve/"
   },
   {
     "numero": "G.O. 43.485",
@@ -705,7 +744,8 @@
       "aQuienAfecta": "Sectores empresariales, entes regulados y administración pública nacional.",
       "impactoEconomico": "Adecuación procedimental según las materias técnicas reguladas en el sumario.",
       "sancionesRiesgos": "Penalidades establecidas en las leyes especiales según el órgano emisor."
-    }
+    },
+    "sourceUrl": "https://spgoin.imprentanacional.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43485",
@@ -720,7 +760,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FUUVJeklSdl8wN1ZQa3lTU3JzdE42YjJ5TEpMdGlWSHlUVC1GQjdwQ0VYT3hjLWU4YVRsSC1Ya3A2dV9NeHd1MmhhYlFPem1Jd0luM3RMd0szcjdma2NLeDRGR25ocTRYLVNHMg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -737,7 +777,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43.484",
@@ -752,7 +793,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tVmM4azhMUDE0WlN5ekxzYzNSMmlVT1RiT1BGRnRmSm9XWXh4SHlmUlU1b1U4TkZSOEFraWRBelpyRV92V3R6SjUzMXJHRENZRm1ZNFFNTDhMRTNWc3c?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -769,7 +810,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial (Sumario en Verificación)",
@@ -784,7 +826,7 @@
       "Ajustes en los límites operativos diarios para transferencias y Pago Móvil interbancario.",
       "Créditos bancarios otorgados en bolívares bajo esquema de capital indexado a UVC."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNRjdUVHFIdzNzZ2tFdWhxZkdQTVhnQUh1MXVBQmdEZXBJWHNQZ2h0T3JIenM3V3BUcUVwZDREckRJUDhyVXMyMVBzRXA2RTh4cmtHTFl0SE9qeHhJNUVfN3pnd3FRZDBteHZNdHBZOUtVVzYtRVF1UXowQmZXODdQUnhaN3VJeXkxWDhMU1JnNHpFTmdwSUo5NE1SX0VwSmZNeFp2Nzd1RDRpcUxqR1NtVWx6Sk1mcS0wWXlRajE5dHhIcE9NeDNPa1NvZGxXTFlFMTNKZDZxSkhHamc1OWN1V2YzWDFYbU01ZGk0SlliYjJFZnRqMUlfc2xzUDRLNm9jazJLOGJn?oc=5",
+    "pdfUrl": "https://spgoin.imprentanacional.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Banco Central de Venezuela (BCV) / SUDEBAN",
@@ -801,7 +843,8 @@
         "Créditos bancarios otorgados en bolívares bajo esquema de capital indexado a UVC."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://spgoin.imprentanacional.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43484",
@@ -816,7 +859,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1oRUVWeEI5RUdOM3FQX0hUZTFuRVc0azM1VUZaVlU2ZkJLT2ktN2NVd1lwUkV3N0FodUlPRGhoZG95VktEZ0JLMU1aM2d5Si15emxrRERSY1p5anhZWkdJSWRRVmN4eFJUM0dxeg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -833,7 +876,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Trámite Legislativo / En Prensa Oficial",
@@ -848,7 +892,7 @@
       "Sometimiento al calendario especial de pagos anticipados y declaraciones quincenales del SENIAT.",
       "Sanciones severas de cierre del establecimiento y multas del COT por falta de retención o enteramiento."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9lYjdnRDQzTFRIdlFtYkx1LVh3R3pwVGFZMl9icHJ1b1dPVXVaZEJYY1N6LUw4NzlIQzk1RlNhYVpaUTNvdEd0X2sydGs3Sk9pdV9mWVBfUmg2bDIzTzItWERPRGhuRzN3bUEtMVh1RmVaekFp?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "SENIAT",
@@ -865,7 +909,8 @@
         "Sanciones severas de cierre del establecimiento y multas del COT por falta de retención o enteramiento."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43475",
@@ -880,7 +925,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqdnFtMEZ5aDd6NGhGa2lVeXpMMzFEM25IQ3YyV0NLTm5mQXZpSHpxdnN4S3J3aE9HYS1hdTRpY1J1Ul9Lam9mWTlpTkhlSlA5enFBMmV1VU9OTkl1MnQ0dkZfYkl3cElvRmRtdQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -897,7 +942,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43477",
@@ -912,7 +958,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE93RHFmZ18yOGtXbG81eWQyWjItZmptbjNHcG82NUV2ZnRJd3dpZVVHR3FzYW1tbFlyS0tlSzFSUEZXVkx4V2VVcHJIOUo1VlhkYmxudWd0SnVtYU9VaWNMQVY2b0xnVmxYN3BXRg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -929,7 +975,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43473",
@@ -944,7 +991,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53a0ZxQ0ZWeEU0QjZjVi1GaE1rWFh6RjBMbTFkUEd3ajZNNFVQekJLVzFxbHYyb016M2VlWW9wYVZzT3o3ZHVIME5mWTlMb29OR3BPN3dhYmZDbFhBOWpoZTdjQ3JKU0NMUnhUVg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -961,7 +1008,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43449",
@@ -976,7 +1024,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9IX0dWZlpQSHRNZjJPV194QTNIVnVtTDY1NkVDNmE0MU1LTXJ3Sk5UWm9WQUZiMkpzblM1TGxYLXFzc2xqLWotbER2NFh4MGphODRHc21yMnJwMi1HLVUxc3Qyd2x2NzgtaDdjbg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -993,7 +1041,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43451",
@@ -1008,7 +1057,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54Y0l6MXRkRkl0LXdENGYzb2FBejFiYnZWNVl2a19mVmNFUmp1TEZ4cTJYN2lPbzNnbVBYenpNd3hCVFctbHhkZjkxeTVpbDF3eWptUmkySXpfb0lNc1Y5d1c1b2ViNjJRdXdvTg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1025,7 +1074,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43450",
@@ -1040,7 +1090,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NZ3lqUHNULUlNcFhLRGI0aS1Dcl9PVUpqTEFmYUZNUUYydXR6ZTNxTXYzWlRVRDRfZnEzTmhIb2FIb1dSRWE1eW5rT2gxb0VaeGhLMHhyMnlLYnhmenpGeWpWYlA4QllaRERfQQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1057,7 +1107,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43448",
@@ -1072,7 +1123,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jbXRwRDNQdEpWMDM1eWx0UjlKZWNLRFdleXJ3blF0VWZwZTZoOTNjWVJ1QUs2YWlkdGJPYXcyRkEwODlxcHEyWVN6ejBraFYwbG9ZMDJUaTNTS0Y1bU5JWWZuYzhEWG5GUnBlNA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1089,7 +1140,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43433",
@@ -1104,7 +1156,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAzVllvR2swcFFpR3RrUndVX200cGtqX1ZYTGVLdGdfdEVLZXVvN1RjVElUdFFMS0xiWnBuMUtoSHRaMkNUeTVjZkNmdlczTHZyV3hxVDNIb1BvanYzUzhROFpnbUNTdGZ1bUR3Xw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1121,7 +1173,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43468",
@@ -1136,7 +1189,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9vcmtaNC0yaG9hR0pUZlc5VUVURVdzNWtNVHRkMVlJeHJKUy1jaFVCWktYSW04dTBhdWt6MHFiWGVSM2VaWFdzYldraWc3amJRdVZ5bUwtWklteWt4dTlxS1NkZU05NW9aMk52Uw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1153,7 +1206,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43464",
@@ -1168,7 +1222,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jcXYxVmRzN1JDV3FmenZsWUwwb19yT2FhaXlYTWNGSGZoWE1MejVZeWFZUU4yX3YyRXBUcGtIeWJGTGw0SUxLRmhxYS1Lek92TUxFZUFiLTZLVEdhMG5RV29OVzVTU0ZRZEN1VA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1185,7 +1239,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43436",
@@ -1200,7 +1255,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4tZ1ptVF9NeWhSb1F4Q2IwZ2xMNGhXT3VSYWJBOE82UDdUNjlfMUdkZDZtdzZTb3p6cFRqUE5OT2h0dXNJN05qTHEyWlBib0dHZW96ZEJoQ1Q5WnZ5cFVIaDcxcFZGNFMyUmVVNQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1217,7 +1272,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43446",
@@ -1232,7 +1288,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xYUswRDFaVExyaENPVnFPRkVzQVl4OXRreDhvWXp0WlpmWml3YVZFTjZnb2o2UHlYREtMX3lJdHNIYU5iZnRQa2hVT2lhRXBYb284QTNzRWQxQUVuejdTVGpBOUowa2RBdnRYUw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1249,7 +1305,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43432",
@@ -1264,7 +1321,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41bVlWa0p1N19PNXlHYm1HZkg1NklfdlUySkZKOXQ5RmhGZ1NFOEZMOVVseVdZblBaOUJoeHUycjY2VDlXdkRTT2NKQ3pMUE40amNWRmtFZUFNbFdDZVo3eF82bHZ1QXBqS0xrbg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1281,7 +1338,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43439",
@@ -1296,7 +1354,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5Y0lza2paS3pSbFFfLV83QUNRWTVxTGpWelFuM2ZzNnM1RVJQdDE2aUxWbnp1WkxTTXBoYmVwcktFVXVLWDIxX3pMN1ZPVExieFVRSk5VazBGNGdJZ2VPekFVaTVyeU5hdTJTcw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1313,7 +1371,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43430",
@@ -1328,7 +1387,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0waG91ZkMtN1BjbUpUa2lqS2hrVE4yMlJyd0VvQi1KVUhfemRubjlsVnpDZ3RhajRMN2xFTXpheS0wckJfcVZsdG82UkktS1lKbWRnMV85ejRURDJTRXNJMExNRmMzRXk3ZFNIRg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1345,7 +1404,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43410",
@@ -1360,7 +1420,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EU2tLLXlZRm1kM0czVkl4dllaZnpxSE1ESzQ3eThkc3Z4Zk1MRWNubWRmLTdXcDlkXzROM0U5ZEd5NzlRNld3ZXU0MlA0RDRJUXJqYW54YnJfTEhTTXNlTkFQS281NkI0a3FBbg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1377,7 +1437,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43418",
@@ -1392,7 +1453,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXeHo2a3VJM3JUYVNwQW1WM0JqQ05vdjNvdnZvTG5UblhNMXNfYXNFV1I0QXNROWoyaTRkVXdtdVFZMnFsaldHbFJMTXdkRmlQMlNNMXBtcHpzSUowRWF1VFVRZlZqdVZZNUs1Wg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1409,7 +1470,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43404",
@@ -1424,7 +1486,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KYll3NlNtVmMwMHRYM2tlMTVaaXFlTzJsSWVPTlMzekV0ZUtzdDVLcjBtcmZ0U0FmbURlM2dpMTdxbnFRbzJ4N25NVGRtRzdmeHVMbnlXYVBYdnk3UVNJZklXbE1fV3dnTzNfNw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1441,7 +1503,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43399",
@@ -1456,7 +1519,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0yVU9ySWZIelVSdUFleWVMNUd2ekpVbExtckdJM2hvdUVOTTFNT1U3cHFsNlJieUw3a005b1pfNHU2c3VpVnRDSjJBZjZJWklkbWFjSldncGV6NTM0LUhyVzFSa0hxdURtNWswcA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1473,7 +1536,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43408",
@@ -1488,7 +1552,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MYldNdndtNmhtb1VNdTctYzFFdzVtekpya3pqZVRWamlpSFRTa1ItM3lYeXg0bW5xa3RyaTFEdkpiSjhsTXBrZXMwbGNMeDktLVktcmRuWmRHVm52UE5lTlA3a0RPcU9oVjFMZg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1505,7 +1569,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43400",
@@ -1520,7 +1585,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAzR2JkNklTSWhCQ3F6Q21lVGFRZjV5QXFRUGo0M05WVkRkLXJyeXBpRXd4SGpDMUpQRmJpLXYtMm9qbDBCSEw4V2V0ZkJ6MGJJTk52UGc0MWVWX2Nzb1g2cC16cWdrTzByU3QzQQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1537,7 +1602,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43387",
@@ -1552,7 +1618,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAzSTZCLW9CNUpxYXF2VlZ3ekVjQ2dvLXRHWlpiSmFHMm1IYU1fM1dXRFJrM1RpV1Q1UkR6eGczS1gyYk5vc0x2VVVQX3VpeDlpS29ZTjVJSlhWdUVWaTJWZHVZVGV1bGNvMHJzdg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1569,7 +1635,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43391",
@@ -1584,7 +1651,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9yUlhNNWtCQTl2c29rMld6eDFtOWl3aWs4bm5CeFNRTFdjakNIa29lZFlQMEphSTlQNURQUjBvb2tvaktYZ3NDdU02R1U4VzJoVDhuQzJWQWRyUXZMM1Q0ZEZIbXpPN0NtQTVuaQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1601,7 +1668,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43386",
@@ -1616,7 +1684,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JbzZmQzBCMG1jejI1dVAtOEIwTW40anpLNTJKQVd1bXI5ZUxST3Q0UHJ4VElVUXRUX0I4clUxWl8zS2tkUXRVMjNObDNkQmY1N0dmci1qZmYzSWtKRUNSVktmZk9ONjEwWEQ5dA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1633,7 +1701,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43377",
@@ -1648,7 +1717,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4Wnc0Q2FPTlJfWWtnQ1lpTUF2VkFvbVJYeGFRUGVwZ1FJZkZJRjVNdklwMkM3Wi04SEtId2diV3hQZlZhVVc4X3F6WnVzRHAtQjk5M3NUenhMY05xVzJsaS00dkpCVmQ0TXNZRg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1665,7 +1734,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43372",
@@ -1680,7 +1750,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WcHJPQzA5NUNPU3Myd0lCTnI1X091LVpfaFViUThRc0xabWwxNWtUbzh2UTFSVV9UbG9teVNmbmo3Y0NvWFUyNXpSMUV6NDNreUNDRlJSZnhYNUV4NW8wb3Y5a1pxZFNkVEt3aA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1697,7 +1767,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43371",
@@ -1712,7 +1783,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1UbDl6YmdaSE9WLTFpOHFJd2V0YTJqTUVzRk9qajd5bFRwNjUxR1hLc2FWWlJZczk4VUJwYXoyTDVuVTRjdXZ5V1pnZ2RpTlZYVnBIY05qWFoyM2staGFyTllxWDllZ0RyQUJJaA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1729,7 +1800,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43370",
@@ -1744,7 +1816,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5VQ2pORk9WbjBCZ09XX2tmUDJNOFpiU0NlQVQ3M3NRdFU4VjQzanF5SVlyMXBPQ21IUFlFZ0JqUGdSSWdhdFJlZzhxU2l5ZnJnRGtva2Z1ZjdFWXpMOHVuZUdTbDZ0TGdBek12ag?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1761,7 +1833,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43343",
@@ -1776,7 +1849,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Wb3E3aWtFemRWazQzaVJ5WG5kY1lZdnJ0VmNYX1VjMHU4RE53blNtd0F0TFJfcVhad2NxUzBGRVBwUjBRWWZ0TzRLS3hiWUVqaTc2R1FJOHlXREI5dlp2b1VOYUR0UXBoTTNGWg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1793,7 +1866,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43357",
@@ -1808,7 +1882,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zTkI2VnJNZlEzZkhUNklzSUlyYlFhODhtcENFUC01c1kyVmJFNGRMNHVYMHo5N2FRV29zT3hUUVlWU3F6d0FuVzlqVWM4M25kbGNybG5YbDFacnFfemg3MFNwb2tGb0VWUUhLbQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1825,7 +1899,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43342",
@@ -1840,7 +1915,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBhdXVqUW8wQ1VEQXVxSnpPaDBySDVERFpBaDhUUjRQNEtURUFkcG4zcjhKYjNva1J0ejl6aFpyLUZha2tGZGJhdVJrbkxld0hzbEtDQWttODluUzhGVFZLYW0yaklPcDRvSmJYcg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1857,7 +1932,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43356",
@@ -1872,7 +1948,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5TNEpJZDZwTzFncmJXd1dZY0NEaExEanhhRFBwTldCMkdkSmFibm1Wc3YyV213TFVVN21qRHk0VjI1aWxhSGp4amgzRDlVSnp2MmhzS285R0tHLV8wTDE0SEVGYmpDT2xEY1ZTXw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1889,7 +1965,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43344",
@@ -1904,7 +1981,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE85ckFuMkk4REhkZndIV2pkNUlzN1B4TkY5ZFZBUFUtYVU4VmxTdXhuTXNubERQdEVUZldXbjZ4ai1KbDMtQkJqd3dpczRGWDRwN3ZiRmNwRHVFYlJkMjVnVHFJc05BQ0NXUDhpQg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1921,7 +1998,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43358",
@@ -1936,7 +2014,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0zbmNlZHNTUF9sUnFPd0xyOE13ZDdWSnUtS2E0QU1iOGFLZEJxNGtTVVEweEczekNaQnI4MWxkYWxFYXA0cEhDa3plelVZWmNYTlNkR1lYdTZwclFnbjhtVlNwS3dwS21tT0FRaA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1953,7 +2031,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43323",
@@ -1968,7 +2047,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMcGFkbF93R0otNnBxOUFhTk12c3V0YkNGRENDUFZNdkpQenVQZk9XTVZrUGhtbk1YLVpZTkkyZEtURzJlQjhzbllVU0tkeEZPZXN2b1dHV0tITVBKd3NiYVg0SFF1eEVrUjdTWQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -1985,7 +2064,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43321",
@@ -2000,7 +2080,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1rc1lYTXhESmltYURTemVRYm9SYW9YMTdTNzlpU3J5TzhFRzd6SkZrc0VtZVJPc21EX2JYT1hEY3oxY01OeFA4bXpBMnBTSzVZemtCenlWLVVwemhLYU1SX1RZVDcwa1BzajFmOA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2017,7 +2097,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43325",
@@ -2032,7 +2113,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52ZF8tXy1pckc0U21hNXFHd3U3eG1fRTk3TUZXbU9xMEs3UmpDS01XYjlEMVA4Qks3ZGk1dHlpdy1FMFV1ZHR0TnNyeFZRdE40MVNwSGRmMDBZTnR5SHdEbEh0Vl9fY2ZqSDVzcQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2049,7 +2130,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43334",
@@ -2064,7 +2146,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53NEhORFpGbjJHbzg5UWRBSk1IejhDNUg2V2hPZXNwblhYYmUzOS1lYlNYWXA5ZG14dURsNEVnVU9rWTRGazZIUWNpY0lOWTdGWWJpajdBQVhwNmZDTzJtcHpoZkd0MTFPa3FSVA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2081,7 +2163,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43301",
@@ -2096,7 +2179,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hSThsOEdCOFlUWWJON3F0Z0RheGpwVVRnbWQ5RDZSd2ZPQm1ROEV5QzdlSjVQWUFZWVFnSDJhZGRVRWtqdWVtREhJelhaN2dJRVNxeXRxQzY4MzlfNEtZQUhEMkIwSG13S21mcg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2113,7 +2196,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43312",
@@ -2128,7 +2212,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlNnoyZFA2WG5iVG1sTGdmbmdqRjNOYjlFRE5iOE1keFdOOHJ1dWxyZ2t3dmhONnkwTnA1SkpuVC00cmJLQlppU0lNOXdyblpOREpPS1gyaXhtb1J5MG5zR1lkQlM4ekpyMnFOaQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2145,7 +2229,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43336",
@@ -2160,7 +2245,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1TZGF5bW1YNmJBNGhfdEZOcDlidVptV2ZZMGdqNEdoa0JudHdJT2NibzBmTHRtZk4waFpvVHRNZFpQU1pTREZEYzRhTHhTWFdqcEktMUVQNExfR0dGWk5Ia1B6dUdRR00tY3V0Tg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2177,7 +2262,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43314",
@@ -2192,7 +2278,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QWWhnTXZDbnJwcWczckNGcEcxYTFGdEY3VDlISmZnYnZ5Qm9VVEM1UEJndnRTZm1BbDJWLS1mMk9GS3VXeEhwMGZKTkFJbHJNUGdubzlPdnRYMno4WkZITFZzdW1aUE9ZWjF4Tw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2209,7 +2295,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43351",
@@ -2224,7 +2311,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1qaXM4MnBmTWtPMTFyUGtHRlBBTHJROEVqRGtSZXUzX0lnQlBLMENyeDNuR0p4R2I2UFhQWDhYWFhJZHgxekJJb3EwT2Nrb05IenJYODFLTi00UmU3ZEtzbEJqeDRWUVpfV2Q1VA?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2241,7 +2328,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43293",
@@ -2256,7 +2344,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXVG0xZDYxRGx6WE1BS3o2VnBVWWtxQWNtRHFORTRkNDJLN010NHU3RWtnVmNxU3MtSnFSem40aTlQbnk5U0dycnA4cHQyNHh5Z1lqVXp1SDVsV05HWDR2ZmtkZUNieWxDdEtjTw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2273,7 +2361,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43288",
@@ -2288,7 +2377,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5udmVOcmxNczlBQ1N1aDFwZ28teW5PNGc1eTJUcGtleVpIeWJZUkhuTDB5bVRzOXk0dC1IWWxlQ2pxeUtBUGdyc1hxckpvUlNBX1VSSXF5eWdoM2pGTnBVbU0yV2w4Wjk5cW5MQw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2305,7 +2394,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43240",
@@ -2320,7 +2410,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8weWRMZFU4WHZqZUpLQWlzakFMb3R3T2Y5SHdtcDlqaTRrZi15QmNiX3pjVnlVNFlmNV8temtsR2R4NUlhc0hFaUVvbUNSZlVzRG1XdjZRa2FPdEpYc1RXWDFXUnk0RDFOdGNnbg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2337,7 +2427,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43131",
@@ -2352,7 +2443,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzX2FMMTRxejVCeEJtcFQwU19YaDM1SS10TmloNHdzWHc0cFRoRXFmU2lmbnY1a0VhOWtKNi1LZzBMQVc4TDlna0hoSDBhVlZ2X04xem9iU0NGRGtZU0VFM2tOa2UzN3RZVnJzVg?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2369,7 +2460,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43094",
@@ -2384,7 +2476,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBoekpNRUdwbDBvaUw0WmZLUkJiNGNGaVROLVVnTFJUMkJ3NE1QNEZHWHJEaVJ5XzBPdXp6YThCV0lIRW5BUXd1UHhqY1BHNzJsZjM1cTV3cm14ZVc3bGgwZzJNbkQ1Z0JlTFNuZQ?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2401,7 +2493,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43086",
@@ -2416,7 +2509,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5vQzJoYjRTNko4T3h2aU95aVJrY2lTUXVaX2p2T1BVYy1RZFlXaEpOWUc5VnNlWXJ2eGp0aEZ6SE5DSzBFSUxnZnY1TmluaFlGeXpBcWttcEpVMnVxcEpfdm96cXphVXRTal9nYw?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2433,7 +2526,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43.435",
@@ -2448,7 +2542,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBaMWdaZ21tQnBHekcwT2Q2ZTVlcDhpUlc0aHl3RDFyWks0NFFnR253Wko5cWxBNlRqSXdDU1VBMEFOSUZDYUtYVmh0QUxFeE15WGIyVWpSOVlaTENXYkE?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2465,7 +2559,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43.485",
@@ -2480,7 +2575,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvRGZILTY4N2R6WnpSNG5oaUlVNDJmS0hWSEwyOUZCdjhSc1ZMd0FCTHBSQnpEVUFsS0dPelcyT0V0dFMxeUNUOTBYX2twRFFMMTBtS0g3U0FVS3dMeFE?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2497,7 +2592,8 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   },
   {
     "numero": "Gaceta Oficial N° 43.392",
@@ -2512,7 +2608,7 @@
       "Marca el inicio de los plazos legales para la adecuación o cumplimiento de los mandatos oficiales.",
       "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
     ],
-    "pdfUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4yXzR0LThJVV9QbVV2UlM5M0dNckhiUGMxT0swOWl3ZHZEOHlucmRYVVRjYTdvZ1VaMFpWdDJNVXNyRG0wSXQxcXhCV2hCTmhCVnVZamltRXhXZFpOeWc?oc=5",
+    "pdfUrl": "https://www.seniat.gob.ve/",
     "tags": [
       "Actualización Automática",
       "Imprenta Nacional / Ejecutivo Nacional",
@@ -2529,13 +2625,15 @@
         "Revisión recomendada para departamentos de auditoría interna, contabilidad y asesoría jurídica."
       ],
       "sancionesRiesgos": "Sujeto a las penalidades previstas por la ley rectora en caso de inobservancia o retardo."
-    }
+    },
+    "sourceUrl": "https://www.seniat.gob.ve/"
   }
 ];
 
         let gacetasData = [];
         let noticiasData = [];
         let categoriaActiva = 'todas';
+        let gacetaActualModal = '';
 
         // Función de normalización de texto: elimina tildes/acentos y caracteres especiales
         function normalizar(texto) {
@@ -2544,8 +2642,8 @@
                 .toString()
                 .toLowerCase()
                 .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "") // elimina tildes: á->a, é->e, etc.
-                .replace(/[^a-z0-9\s]/g, " ")     // reemplaza puntuación por espacio
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s]/g, " ")
                 .replace(/\s+/g, " ")
                 .trim();
         }
@@ -2569,7 +2667,6 @@
         }
 
         async function cargarDatos() {
-            // Intentar cargar live-news.json o usar el dataset embebido
             try {
                 const response = await fetch('./live-news.json?v=' + Date.now());
                 if (response.ok) {
@@ -2583,8 +2680,7 @@
                 console.log("Cargando dataset local embebido...");
             }
 
-            // Fallback con el dataset integrado
-            inicializarListas(EMBEDDED_DATASET, "2026-11-28T14:52:50.200Z");
+            inicializarListas(EMBEDDED_DATASET, "2026-11-28T15:05:22.331Z");
         }
 
         function inicializarListas(items, updatedAt) {
@@ -2596,8 +2692,13 @@
                 const num = item.numero || item.gaceta || item.title || 'Norma Oficial';
                 const normNum = normalizar(num);
 
-                // Si tiene número de Gaceta o es norma oficial formal
                 const esNorma = item.isOfficialLaw || item.hasOfficialGaceta || /gaceta|ley|decreto|providencia|resolucion/i.test(num) || /gaceta|ley|decreto/i.test(item.title || '');
+
+                // Asegurar que la URL sea oficial directa y nunca Google
+                let safeUrl = item.pdfUrl || item.sourceUrl || 'https://spgoin.imprentanacional.gob.ve/';
+                if (safeUrl.includes('google.com')) {
+                    safeUrl = 'https://spgoin.imprentanacional.gob.ve/';
+                }
 
                 if (esNorma && !numerosSet.has(normNum)) {
                     numerosSet.add(normNum);
@@ -2609,7 +2710,7 @@
                         categoria: clasificarCategoria(item.categoria || item.category),
                         resumen: item.resumen || item.deQueSeTrata || item.summary || 'Publicación formal de orden normativo.',
                         loMasImportante: item.loMasImportante || [],
-                        pdfUrl: item.pdfUrl || item.sourceUrl || 'https://spgoin.imprentanacional.gob.ve/',
+                        pdfUrl: safeUrl,
                         tags: item.tags || [],
                         analysis: item.analysis || null
                     });
@@ -2618,7 +2719,7 @@
                         titulo: item.titulo || item.title,
                         fuente: item.fuente || item.sourceName || 'Boletín Jurídico',
                         fecha: item.fecha || item.date || '2026',
-                        url: item.url || item.sourceUrl || '#',
+                        url: safeUrl,
                         resumen: item.resumen || item.summary || ''
                     });
                 }
@@ -2630,14 +2731,14 @@
                     titulo: "Análisis: Impacto de las nuevas normativas fiscales en el sector PYME venezolano",
                     fuente: "Boletín Jurídico Especial",
                     fecha: "2026-11-04",
-                    url: "#",
+                    url: "https://www.seniat.gob.ve/",
                     resumen: "Evaluación sobre la carga parafiscal acumulada y estrategias de optimización contable."
                 },
                 {
                     titulo: "Entrevista a especialistas sobre los retos del cumplimiento normativo",
                     fuente: "Actualidad Legal",
                     fecha: "2026-11-03",
-                    url: "#",
+                    url: "https://www.saren.gob.ve/",
                     resumen: "Expertos abordan la digitalización de trámites del SAREN y fiscalizaciones del SENIAT."
                 }
             ];
@@ -2664,7 +2765,6 @@
             return cat;
         }
 
-        // LÓGICA DE BÚSQUEDA Y FILTRADO INTELIGENTE
         function aplicarFiltros() {
             const searchInput = document.getElementById('searchInput');
             const clearBtn = document.getElementById('clearSearchBtn');
@@ -2677,7 +2777,6 @@
             const digitsQuery = normalizarNumeros(rawQuery);
             const tokens = normQuery.split(' ').filter(t => t.length > 0);
 
-            // Mostrar/Ocultar botón de limpiar
             if (rawQuery.length > 0) {
                 clearBtn.classList.remove('hidden');
                 feedbackBar.classList.remove('hidden');
@@ -2687,16 +2786,13 @@
                 feedbackBar.classList.add('hidden');
             }
 
-            // Filtrar Gacetas
             const filtradas = gacetasData.filter(g => {
-                // Filtro por categoría seleccionada
                 const matchCat = categoriaActiva === 'todas' || 
                     normalizar(g.categoria).includes(normalizar(categoriaActiva));
 
                 if (!matchCat) return false;
                 if (tokens.length === 0) return true;
 
-                // Bolsa completa de texto de la gaceta
                 const campos = [
                     g.numero,
                     g.titulo,
@@ -2715,7 +2811,6 @@
                 const textoCompleto = normalizar(campos.join(' '));
                 const textoDigitos = normalizarNumeros(campos.join(' '));
 
-                // Cada palabra buscada debe coincidir por texto o por número
                 return tokens.every(token => {
                     const tokenDigitos = normalizarNumeros(token);
                     const matchTexto = textoCompleto.includes(token);
@@ -2724,7 +2819,6 @@
                 });
             });
 
-            // Actualizar contador del feedback
             if (rawQuery.length > 0) {
                 resultsCount.textContent = `(${filtradas.length} encontradas)`;
             }
@@ -2745,7 +2839,7 @@
                         <td colspan="4" class="py-12 text-center text-slate-400">
                             <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <p class="font-bold text-slate-700 text-base">No se encontraron leyes o gacetas para esta búsqueda.</p>
-                            <p class="text-xs text-slate-400 mt-1">Prueba con palabras más cortas como: <span class="font-mono text-slate-600">pension, seniat, arancel, saime, 6806, locaptem</span></p>
+                            <p class="text-xs text-slate-400 mt-1">Prueba con palabras como: <span class="font-mono text-slate-600">pension, seniat, arancel, saime, 6806, locaptem</span></p>
                             <button onclick="limpiarBusqueda()" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
                                 ✕ Limpiar búsqueda y ver todas
                             </button>
@@ -2757,8 +2851,6 @@
 
             lista.forEach((g, index) => {
                 const catClass = getCategoryBadgeStyle(g.categoria);
-                
-                // Resaltar coincidencias en el resumen
                 const resumenHtml = resaltar(g.resumen, tokens);
                 const numeroHtml = resaltar(g.numero, tokens);
 
@@ -2792,8 +2884,8 @@
 
                         <!-- Columna Acción -->
                         <td class="py-4 px-4 align-top text-right whitespace-nowrap space-y-1.5">
-                            <a href="${g.pdfUrl}" target="_blank" class="inline-block text-xs font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition border border-slate-200 w-full text-center">
-                                Ver Gaceta ↗
+                            <a href="${g.pdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition border border-slate-200 w-full text-center">
+                                Portal Oficial ↗
                             </a>
                             <button onclick="abrirDetallePorNumero('${encodeURIComponent(g.numero)}')" class="inline-block text-xs font-semibold text-slate-900 bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg transition border border-amber-200 w-full text-center">
                                 Análisis
@@ -2842,7 +2934,7 @@
                             <span class="font-semibold text-slate-500">${resaltar(n.fuente, tokens)}</span>
                             <span class="font-mono">${n.fecha}</span>
                         </div>
-                        <a href="${n.url}" target="_blank" class="font-semibold text-slate-800 hover:text-amber-600 transition block text-xs leading-snug">
+                        <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-800 hover:text-amber-600 transition block text-xs leading-snug">
                             ${resaltar(n.titulo, tokens)} ↗
                         </a>
                         ${n.resumen ? `<p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${resaltar(n.resumen, tokens)}</p>` : ''}
@@ -2878,25 +2970,24 @@
             input.focus();
         }
 
-        // Eventos de entrada para respuesta inmediata
         const inputEl = document.getElementById('searchInput');
         inputEl.addEventListener('input', aplicarFiltros);
         inputEl.addEventListener('keyup', aplicarFiltros);
         inputEl.addEventListener('paste', () => setTimeout(aplicarFiltros, 50));
 
-        // Ventana Modal de Detalle
         function abrirDetallePorNumero(encodedNum) {
             const num = decodeURIComponent(encodedNum);
             const g = gacetasData.find(item => item.numero === num) || gacetasData[0];
             if (!g) return;
 
+            gacetaActualModal = g.numero;
             document.getElementById('modalTitle').textContent = g.numero;
             document.getElementById('modalDate').textContent = `Publicado el ${g.fecha}`;
             document.getElementById('modalCategory').textContent = g.categoria;
             document.getElementById('modalResumen').textContent = g.resumen;
             document.getElementById('modalPdfLink').href = g.pdfUrl;
+            document.getElementById('copyBtnText').textContent = '📋 Copiar';
 
-            // Puntos más importantes
             const listContainer = document.getElementById('modalLoMasImportanteList');
             listContainer.innerHTML = '';
             const items = (g.loMasImportante && g.loMasImportante.length > 0) 
@@ -2907,7 +2998,6 @@
                 listContainer.innerHTML += `<li class="flex items-start gap-2 text-xs"><span class="text-amber-500 font-bold">•</span> <span>${p}</span></li>`;
             });
 
-            // Análisis
             const analysis = g.analysis || {};
             document.getElementById('modalAfecta').textContent = analysis.aQuienAfecta || 'Empresas, personas naturales y entes regulados.';
             document.getElementById('modalImpacto').textContent = analysis.impactoEconomico || 'Revisión obligatoria de cumplimiento contable y operativo.';
@@ -2916,11 +3006,21 @@
             document.getElementById('detailModal').classList.remove('hidden');
         }
 
+        function copiarGacetaModal() {
+            if (!gacetaActualModal) return;
+            navigator.clipboard.writeText(gacetaActualModal).then(() => {
+                const btn = document.getElementById('copyBtnText');
+                btn.textContent = '✅ ¡Copiado!';
+                setTimeout(() => { btn.textContent = '📋 Copiar'; }, 2000);
+            }).catch(() => {
+                prompt('Copia el número de gaceta:', gacetaActualModal);
+            });
+        }
+
         function cerrarModal() {
             document.getElementById('detailModal').classList.add('hidden');
         }
 
-        // Cerrar modal al presionar Escape o hacer clic fuera
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') cerrarModal();
         });
@@ -2932,7 +3032,6 @@
             cargarDatos();
         }
 
-        // Inicializar
         cargarDatos();
     </script>
 </body>
