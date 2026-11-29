@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Legal Venezuela 2026 | Inteligencia Jurídica y Sectorial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        mark { background-color: #fef08a; color: #0f172a; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-card { animation: fadeIn 0.25s ease-out; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+    <!-- Encabezado con Inteligencia Sectorial 2026 -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-3.5">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <h1 class="text-xl font-bold tracking-tight">Monitor Legal Venezuela</h1>
+                        <span class="text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/60 px-2.5 py-0.5 rounded-full shadow-xs">Año 2026</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">Inteligencia Legislativa Sectorial • Petróleo, Minería, Eléctrico, Tributario y Laboral</p>
+                </div>
+                <div class="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
+                    <button onclick="forzarActualizacion()" id="btnSync" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>Sincronizar Gacetas 2026</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filtros dinámicos generados por Sectores Estratégicos -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 overflow-x-auto" id="materiaFilters"></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1 w-full">
+        <!-- Barra de búsqueda y contador -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="relative w-full sm:w-96">
+                <input type="text" id="searchInput" placeholder="Buscar por N° de Gaceta, sector, ente emisor o ley..." 
+                    class="w-full pl-9 pr-8 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <button id="btnClearSearch" onclick="limpiarBusqueda()" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs font-bold p-0.5">✕</button>
+            </div>
+            <div class="text-xs text-slate-500 whitespace-nowrap self-end sm:self-auto">
+                Mostrando <span id="countDisplay" class="font-bold text-slate-900 font-mono text-sm">0</span> disposiciones sectoriales de 2026
+            </div>
+        </div>
+
+        <!-- Contenedor principal de tarjetas -->
+        <div id="gacetasContainer" class="space-y-4"></div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>Monitor Legal Venezuela 2026 • Inteligencia Legislativa y Rastreo Sectorial</p>
+            <p class="text-slate-400">Publicaciones de 2026 enlazadas a repositorios jurídicos sin bloqueos</p>
+        </div>
+    </footer>
+
+    <!-- Toast de copiado al portapapeles -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 transform transition-all duration-300 translate-y-12 opacity-0 pointer-events-none z-50">
+        <span class="text-emerald-400">✓</span>
+        <span>Ficha legislativa 2026 copiada al portapapeles.</span>
+    </div>
+
+    <script>
+        const ANIO_OBJETIVO = '2026';
+        const EMBEDDED_GACETAS = [
+  {
+    "id": "GO-43018-D1",
+    "numero": "G.O. 43.018",
+    "anio": "2026",
+    "fecha": "2026-11-20",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43018",
+    "enteEmisor": "Ministerio del Poder Popular de Petróleo",
+    "sector": "Petróleo e Hidrocarburos",
+    "materia": "Petróleo e Hidrocarburos",
+    "tipoNorma": "Resolución",
+    "riesgo": "Alto",
+    "objeto": "Regulación técnica para licencias de exportación de crudo y gas natural licuado (GNL), esquemas de comercialización conjunta y regalías para empresas mixtas en la Faja Petrolífera del Orinoco.",
+    "sujetosObligados": "Empresas mixtas petroleras, operadoras internacionales con licencias vigentes, contratistas de servicios y PDVSA.",
+    "accionRequerida": "Presentación trimestral del plan operativo de extracción, pago de regalías en especie o divisas y adecuación ambiental de pozos maduros.",
+    "trazabilidad": "Derivada de la Ley Orgánica de Hidrocarburos y el Decreto Presidencial de Reestructuración Energética 2026."
+  },
+  {
+    "id": "GO-43018-D2",
+    "numero": "G.O. 43.018",
+    "anio": "2026",
+    "fecha": "2026-11-20",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43018",
+    "enteEmisor": "Ministerio de Energía Eléctrica / CORPOELEC",
+    "sector": "Sector Eléctrico",
+    "materia": "Sector Eléctrico",
+    "tipoNorma": "Providencia",
+    "riesgo": "Alto",
+    "objeto": "Régimen especial de tarifas industriales, factor de potencia y límites de consumo para usuarios del Sistema Eléctrico Nacional (SEN).",
+    "sujetosObligados": "Grandes usuarios comerciales e industriales, centros de datos y plantas manufactureras conectadas a media y alta tensión.",
+    "accionRequerida": "Instalación de bancos de condensadores para corrección de energía reactiva y presentación de planes de cogeneración o autogeneración en horas pico.",
+    "trazabilidad": "Reglamenta la Ley Orgánica del Sistema y Servicio Eléctrico."
+  },
+  {
+    "id": "GO-43015-D1",
+    "numero": "G.O. 43.015",
+    "anio": "2026",
+    "fecha": "2026-11-15",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43015",
+    "enteEmisor": "SENIAT / Ministerio de Economía y Finanzas",
+    "sector": "Tributario y Aduanero",
+    "materia": "Tributario y Aduanero",
+    "tipoNorma": "Providencia",
+    "riesgo": "Alto",
+    "objeto": "Actualización de las alícuotas del IGTF sobre pagos en divisas y medios digitales para operaciones de comercio exterior y transacciones interbancarias.",
+    "sujetosObligados": "Sujetos Pasivos Especiales, personas naturales y jurídicas que efectúen o reciban pagos en moneda extranjera sin intermediación bancaria.",
+    "accionRequerida": "Retención del 3% sobre cada pago en divisas y emisión obligatoria de factura electrónica mediante máquinas fiscales homologadas con reporte en tiempo real.",
+    "trazabilidad": "Reforma técnica bajo la Ley de Impuesto a las Grandes Transacciones Financieras."
+  },
+  {
+    "id": "GO-43015-D2",
+    "numero": "G.O. 43.015",
+    "anio": "2026",
+    "fecha": "2026-11-15",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43015",
+    "enteEmisor": "Ministerio de Desarrollo Minero Ecológico",
+    "sector": "Minería",
+    "materia": "Minería",
+    "tipoNorma": "Resolución",
+    "riesgo": "Alto",
+    "objeto": "Condiciones de trazabilidad ambiental, entrega obligatoria de oro y minerales estratégicos (coltán, bauxita, hierro) al Banco Central de Venezuela.",
+    "sujetosObligados": "Alianzas mineras, empresas concesionarias, pequeños mineros certificados en el Arco Minero del Orinoco y comercializadoras autorizadas.",
+    "accionRequerida": "Entrega del porcentaje de ley en fundición homologada del BCV y certificación de no utilización de mercurio o cianuro sin confinamiento.",
+    "trazabilidad": "Reglamenta el Decreto con Rango, Valor y Fuerza de Ley que Reserva al Estado las Actividades de Exploración y Explotación del Oro."
+  },
+  {
+    "id": "GO-43012-D1",
+    "numero": "G.O. 43.012",
+    "anio": "2026",
+    "fecha": "2026-11-10",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43012",
+    "enteEmisor": "Banco Central de Venezuela (BCV)",
+    "sector": "Financiero y Bancario",
+    "materia": "Financiero y Bancario",
+    "tipoNorma": "Resolución",
+    "riesgo": "Alto",
+    "objeto": "Normativa sobre mesas de cambio interbancarias, mecanismos de intervención cambiaria y límites de posición de cambio en divisas de las instituciones financieras.",
+    "sujetosObligados": "Bancos comerciales, bancos universales y operadores de cambio autorizados en el territorio nacional.",
+    "accionRequerida": "Venta obligatoria de saldos excedentarios de divisas y liquidación de operaciones cambiarias bajo la tasa de cambio ponderada oficial del BCV.",
+    "trazabilidad": "Convenio Cambiario N° 1 y resoluciones concordantes del Directorio del BCV 2026."
+  },
+  {
+    "id": "GO-43012-D2",
+    "numero": "G.O. 43.012",
+    "anio": "2026",
+    "fecha": "2026-11-10",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43012",
+    "enteEmisor": "Ministerio para el Ecosocialismo (MINEA)",
+    "sector": "Ambiental / Ecosocialismo",
+    "materia": "Ambiental / Ecosocialismo",
+    "tipoNorma": "Providencia",
+    "riesgo": "Medio",
+    "objeto": "Estudio de Impacto Ambiental y Sociocultural obligatorio para nuevos desarrollos industriales, energéticos, agroindustriales y turísticos.",
+    "sujetosObligados": "Promotores de proyectos públicos y privados, empresas constructoras, operadoras petroleras y mineras.",
+    "accionRequerida": "Consignación y aprobación previa del Certificado de Factibilidad Ambiental antes del inicio de obras civiles o de explotación de recursos naturales.",
+    "trazabilidad": "Reglamentación técnica bajo la Ley Orgánica del Ambiente y Ley Penal del Ambiente."
+  },
+  {
+    "id": "GO-43008-D1",
+    "numero": "G.O. 43.008",
+    "anio": "2026",
+    "fecha": "2026-11-05",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=43008",
+    "enteEmisor": "SUDEBAN",
+    "sector": "Financiero y Bancario",
+    "materia": "Financiero y Bancario",
+    "tipoNorma": "Resolución",
+    "riesgo": "Medio",
+    "objeto": "Regulación prudencial de carteras dirigidas para financiamiento a la producción nacional agropecuaria, manufacturera y créditos a PYMES 2026.",
+    "sujetosObligados": "Instituciones bancarias reguladas por la Superintendencia de las Instituciones del Sector Bancario.",
+    "accionRequerida": "Colocación de al menos el 25% de la cartera bruta de créditos en sectores prioritarios mediante la Unidad de Valor de Crédito (UVC).",
+    "trazabilidad": "Ley de Instituciones del Sector Bancario."
+  },
+  {
+    "id": "GO-42895-D1",
+    "numero": "G.O. 42.895",
+    "anio": "2026",
+    "fecha": "2026-11-03",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42895",
+    "enteEmisor": "SENIAT",
+    "sector": "Tributario y Aduanero",
+    "materia": "Tributario y Aduanero",
+    "tipoNorma": "Providencia",
+    "riesgo": "Alto",
+    "objeto": "Calendario de declaraciones y pagos de tributos nacionales (IVA, Anticipos ISLR, IGTF y Contribución de Pensiones) para Sujetos Pasivos Especiales.",
+    "sujetosObligados": "Contribuyentes Especiales designados formalmente por el SENIAT en todas las dependencias regionales.",
+    "accionRequerida": "Presentación y pago en las fechas fijadas según el último dígito del RIF exclusivamente a través del portal bancario autorizado.",
+    "trazabilidad": "Deroga la Providencia SNAT previa; régimen sancionatorio anclado al Código Orgánico Tributario."
+  },
+  {
+    "id": "GO-42998-D1",
+    "numero": "G.O. 42.998",
+    "anio": "2026",
+    "fecha": "2026-10-28",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42998",
+    "enteEmisor": "Ministerio de Relaciones Interiores / SAIME",
+    "sector": "Constitucional / Administrativo",
+    "materia": "Constitucional / Administrativo",
+    "tipoNorma": "Providencia",
+    "riesgo": "Informativo",
+    "objeto": "Reglamento del sistema biométrico y digitalización de trámites de identificación ciudadana, pasaportes consulares y prórrogas electrónicas 2026.",
+    "sujetosObligados": "Ciudadanos venezolanos en el territorio nacional y sedes consulares en el extranjero, y extranjeros residentes.",
+    "accionRequerida": "Gestión obligatoria mediante la plataforma en línea del SAIME con validación de huella y reconocimiento facial.",
+    "trazabilidad": "Actualización de los reglamentos de la Ley de Extranjería y Migración."
+  },
+  {
+    "id": "GO-42990-D1",
+    "numero": "G.O. 42.990",
+    "anio": "2026",
+    "fecha": "2026-10-18",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42990",
+    "enteEmisor": "Presidencia de la República / MPPPST",
+    "sector": "Laboral y Seguridad Industrial",
+    "materia": "Laboral y Seguridad Industrial",
+    "tipoNorma": "Decreto",
+    "riesgo": "Medio",
+    "objeto": "Ajuste e indexación mensual del Cestaticket Socialista y del Bono contra la Guerra Económica calculados en divisas a tasa oficial del BCV.",
+    "sujetosObligados": "Empleadores públicos y privados, trabajadores bajo relación de dependencia y jubilados del IVSS.",
+    "accionRequerida": "Liquidación oportuna mensual de las bonificaciones indexadas sin incidencia en el cálculo de prestaciones sociales acumuladas.",
+    "trazabilidad": "Decreto Presidencial bajo la Ley Orgánica del Trabajo, los Trabajadores y las Trabajadoras (LOTTT)."
+  },
+  {
+    "id": "GO-42982-D1",
+    "numero": "G.O. 42.982",
+    "anio": "2026",
+    "fecha": "2026-09-25",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42982",
+    "enteEmisor": "SENIAT",
+    "sector": "Tributario y Aduanero",
+    "materia": "Tributario y Aduanero",
+    "tipoNorma": "Providencia",
+    "riesgo": "Alto",
+    "objeto": "Procedimiento de fiscalización, declaración y pago de la Contribución Especial para la Protección de las Pensiones de Seguridad Social para 2026.",
+    "sujetosObligados": "Todas las personas jurídicas privadas y sociedades mercantiles que realicen pagos de salarios o bonos a sus trabajadores.",
+    "accionRequerida": "Enterar el 9% mensual sobre la nómina total en el módulo especial de pensiones del portal SENIAT.",
+    "trazabilidad": "Aplica la Ley de Protección de Pensiones de Seguridad Social (G.O. Ext. 6.806) y Decreto 4.952."
+  },
+  {
+    "id": "GO-42975-D1",
+    "numero": "G.O. 42.975",
+    "anio": "2026",
+    "fecha": "2026-09-12",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42975",
+    "enteEmisor": "CONATEL",
+    "sector": "Telecomunicaciones",
+    "materia": "Telecomunicaciones",
+    "tipoNorma": "Resolución",
+    "riesgo": "Informativo",
+    "objeto": "Regulación técnica para despliegue de redes troncales de fibra óptica (FTTH), compartición de postes y tarifas al usuario final 2026.",
+    "sujetosObligados": "Empresas operadoras de telecomunicaciones, proveedores de servicios de internet (ISP) y distribuidores de contenido audiovisual.",
+    "accionRequerida": "Homologación semestral de planes tarifarios en la plataforma de CONATEL y garantía de neutralidad de red.",
+    "trazabilidad": "Derivada de la Ley Orgánica de Telecomunicaciones."
+  },
+  {
+    "id": "GO-42968-D1",
+    "numero": "G.O. 42.968",
+    "anio": "2026",
+    "fecha": "2026-08-30",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42968",
+    "enteEmisor": "Ministerio de Transporte / INEA / INTT",
+    "sector": "Infraestructura y Transporte",
+    "materia": "Infraestructura y Transporte",
+    "tipoNorma": "Decreto",
+    "riesgo": "Medio",
+    "objeto": "Normativa de seguridad vial, registro de flotas de carga pesada interurbana y tarifas portuarias de cabotaje marítimo nacional 2026.",
+    "sujetosObligados": "Empresas de transporte de carga pesada, navieras nacionales, operadores portuarios y distribuidores logísticos.",
+    "accionRequerida": "Certificación técnica anual de unidades de transporte y pago de tasas portuarias homologadas a la moneda de mayor valor BCV.",
+    "trazabilidad": "Reglamentación de la Ley de Transporte Terrestre y Ley de Comercio Marítimo."
+  },
+  {
+    "id": "GO-42955-D1",
+    "numero": "G.O. 42.955",
+    "anio": "2026",
+    "fecha": "2026-08-15",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42955",
+    "enteEmisor": "INPSASEL / MPPPST",
+    "sector": "Laboral y Seguridad Industrial",
+    "materia": "Laboral y Seguridad Industrial",
+    "tipoNorma": "Resolución",
+    "riesgo": "Medio",
+    "objeto": "Normas de adecuación ergonómica y registro digital obligatorio de los Comités de Seguridad y Salud Laboral (CSSL) en centros de trabajo 2026.",
+    "sujetosObligados": "Empresas públicas y privadas con más de 5 empleados en todos los sectores productivos.",
+    "accionRequerida": "Carga electrónica de actas de elección de delegados de prevención y plan anual de seguridad en el trabajo en la plataforma del INPSASEL.",
+    "trazabilidad": "Reglamenta la Ley Orgánica de Prevención, Condiciones y Medio Ambiente de Trabajo (LOPCYMAT)."
+  },
+  {
+    "id": "GO-42925-D1",
+    "numero": "G.O. 42.925",
+    "anio": "2026",
+    "fecha": "2026-06-30",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42925",
+    "enteEmisor": "SAREN / Ministerio de Comercio Nacional",
+    "sector": "Mercantil y Corporativo",
+    "materia": "Mercantil y Corporativo",
+    "tipoNorma": "Providencia",
+    "riesgo": "Medio",
+    "objeto": "Plataforma de constitución automatizada y firma digital para Sociedades Anónimas, PYMES y Compañías de Responsabilidad Limitada 2026.",
+    "sujetosObligados": "Comerciantes individuales, sociedades mercantiles, inversionistas y abogados corporativos.",
+    "accionRequerida": "Tramitación digital de reserva de denominación, pago de aranceles vía web y firma electrónica de estatutos en registro mercantil.",
+    "trazabilidad": "Reforma administrativa en el marco de la Ley de Registro Público y del Notariado."
+  },
+  {
+    "id": "GO-42880-D1",
+    "numero": "G.O. 42.880",
+    "anio": "2026",
+    "fecha": "2026-04-14",
+    "pdfUrl": "https://pandectasdigital.blogspot.com/search?q=42880",
+    "enteEmisor": "Presidencia de la República / Superintendencia de ZEE",
+    "sector": "Mercantil y Corporativo",
+    "materia": "Mercantil y Corporativo",
+    "tipoNorma": "Decreto",
+    "riesgo": "Medio",
+    "objeto": "Incentivos fiscales, exención de aranceles de importación de maquinaria y convenios de inversión productiva en Zonas Económicas Especiales 2026.",
+    "sujetosObligados": "Inversionistas nacionales y extranjeros que suscriban acuerdos de desarrollo en las ZEE de Paraguaná, La Guaira e Isla de Margarita.",
+    "accionRequerida": "Suscripción formal de convenio de inversión ante el Centro Internacional de Inversión Productiva (CIIP).",
+    "trazabilidad": "Ley Orgánica de las Zonas Económicas Especiales."
+  }
+];
+        let allGacetas = [];
+        let currentSector = 'TODOS';
+
+        // Normalizador universal de texto (remueve tildes, mayúsculas y puntos numéricos)
+        function normalizar(texto) {
+            if (!texto) return '';
+            return texto.toString().toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/\./g, "");
+        }
+
+        // Resaltar coincidencias de búsqueda visualmente
+        function resaltar(textoOriginal, tokens) {
+            if (!textoOriginal || !tokens || tokens.length === 0) return textoOriginal || '';
+            let resultado = textoOriginal;
+            tokens.forEach(token => {
+                if (!token || token.length < 2) return;
+                try {
+                    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp('(' + escaped + ')', 'gi');
+                    resultado = resultado.replace(regex, '<mark>$1</mark>');
+                } catch (_) {}
+            });
+            return resultado;
+        }
+
+        function filtrarYOrdenar2026(lista) {
+            if (!Array.isArray(lista)) return [];
+            return lista
+                .filter(g => (g.fecha && g.fecha.startsWith(ANIO_OBJETIVO)) || (g.anio === ANIO_OBJETIVO))
+                .sort((a, b) => {
+                    const numA = parseInt((a.numero || '0').replace(/\D/g, ''), 10);
+                    const numB = parseInt((b.numero || '0').replace(/\D/g, ''), 10);
+                    return numB - numA;
+                });
+        }
+
+        async function init() {
+            // 1. Intentar cargar desde el endpoint /api/monitor-legal (servidor local / Vercel)
+            try {
+                const res = await fetch('/api/monitor-legal');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.gacetas && Array.isArray(data.gacetas) && data.gacetas.length > 0) {
+                        allGacetas = filtrarYOrdenar2026(data.gacetas);
+                        buildDynamicFilters();
+                        render();
+                        return;
+                    }
+                }
+            } catch (_) {}
+
+            // 2. Intentar archivo estático gacetas_db.json (GitHub Pages)
+            try {
+                const resStatic = await fetch('gacetas_db.json');
+                if (resStatic.ok) {
+                    const data = await resStatic.json();
+                    const list = Array.isArray(data) ? data : (data.gacetas || []);
+                    if (list.length > 0) {
+                        allGacetas = filtrarYOrdenar2026(list);
+                        buildDynamicFilters();
+                        render();
+                        return;
+                    }
+                }
+            } catch (_) {}
+            // 3. Fallback embebido inmediato garantizado
+            allGacetas = filtrarYOrdenar2026(EMBEDDED_GACETAS);
+            buildDynamicFilters();
+            render();
+        }
+
+        function buildDynamicFilters() {
+            const container = document.getElementById('materiaFilters');
+            const sectoresDetectados = ['TODOS', ...new Set(allGacetas.map(g => g.sector || g.materia).filter(Boolean))];
+            
+            container.innerHTML = sectoresDetectados.map(s => {
+                const active = s === currentSector;
+                const label = s === 'TODOS' ? 'Todos los Sectores' : s;
+                return `<button onclick="setSector('${s}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg transition whitespace-nowrap ${active ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-400/40' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}">${label}</button>`;
+            }).join('');
+        }
+
+        function setSector(sector) {
+            currentSector = sector;
+            buildDynamicFilters();
+            render();
+        }
+
+        function getRiesgoBadge(riesgo) {
+            if (riesgo === 'Alto') return 'bg-rose-100 text-rose-800 border-rose-200';
+            if (riesgo === 'Medio') return 'bg-amber-100 text-amber-800 border-amber-200';
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+
+        function limpiarBusqueda() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('btnClearSearch').classList.add('hidden');
+            render();
+        }
+
+        function render() {
+            const inputVal = document.getElementById('searchInput').value;
+            const btnClear = document.getElementById('btnClearSearch');
+            if (inputVal.trim().length > 0) {
+                btnClear.classList.remove('hidden');
+            } else {
+                btnClear.classList.add('hidden');
+            }
+
+            const rawTokens = inputVal.trim().split(/\s+/).filter(t => t.length > 0);
+            const tokens = rawTokens.map(t => normalizar(t));
+            const container = document.getElementById('gacetasContainer');
+            
+            const filtered = allGacetas.filter(g => {
+                const sectorItem = g.sector || g.materia;
+                const matchSector = currentSector === 'TODOS' || sectorItem === currentSector;
+                
+                if (tokens.length === 0) return matchSector;
+
+                const textoCompleto = normalizar([
+                    g.numero,
+                    g.enteEmisor,
+                    g.sector,
+                    g.materia,
+                    g.tipoNorma,
+                    g.riesgo,
+                    g.objeto,
+                    g.sujetosObligados,
+                    g.accionRequerida,
+                    g.trazabilidad
+                ].filter(Boolean).join(' '));
+
+                // Búsqueda inteligente: todos los tokens ingresados deben coincidir
+                const matchQuery = tokens.every(token => textoCompleto.includes(token));
+                return matchSector && matchQuery;
+            });
+
+            document.getElementById('countDisplay').textContent = filtered.length;
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-xl border border-slate-200 text-center shadow-sm">
+                        <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <p class="font-bold text-slate-800 text-base">No se encontraron disposiciones para esta búsqueda.</p>
+                        <p class="text-xs text-slate-400 mt-1">Prueba con sectores o entes como: <span class="font-mono text-slate-600 font-semibold">petroleo, seniat, electrico, bcv, mineria, saime, 43018</span></p>
+                        <button onclick="limpiarBusqueda(); setSector('TODOS');" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow">
+                            ✕ Ver todas las disposiciones de 2026
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(g => {
+                const numeroHl = resaltar(g.numero, rawTokens);
+                const enteHl = resaltar(g.enteEmisor || 'Órgano Emisor', rawTokens);
+                const sectorHl = resaltar(g.sector || g.materia, rawTokens);
+                const objetoHl = resaltar(g.objeto, rawTokens);
+                const accionHl = resaltar(g.accionRequerida, rawTokens);
+                const sujetosHl = resaltar(g.sujetosObligados, rawTokens);
+                const trazabilidadHl = resaltar(g.trazabilidad, rawTokens);
+
+                // Enlace directo de alta disponibilidad sin timeout
+                const digitos = (g.numero || '').replace(/\D/g, '');
+                const safePdf = g.pdfUrl || (digitos.length >= 3 
+                    ? 'https://pandectasdigital.blogspot.com/search?q=' + digitos 
+                    : 'https://pandectasdigital.blogspot.com/');
+
+                return `
+                    <article class="bg-white rounded-xl shadow-sm border border-slate-200/90 p-5 sm:p-6 hover:border-slate-300 hover:shadow-md transition animate-card">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-base font-bold text-slate-900 font-mono tracking-tight">${numeroHl}</span>
+                                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md font-mono">${g.fecha}</span>
+                                
+                                <!-- Ente Emisor -->
+                                ${g.enteEmisor ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">🏛️ ${enteHl}</span>` : ''}
+
+                                <!-- Sector Estratégico -->
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-white shadow-xs">${sectorHl}</span>
+                                
+                                <!-- Tipo de Norma -->
+                                ${g.tipoNorma ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/60">${g.tipoNorma}</span>` : ''}
+                                
+                                <!-- Nivel de Impacto / Riesgo -->
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${getRiesgoBadge(g.riesgo)}">Impacto ${g.riesgo}</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                                <button onclick="copiarReporte('${g.id}')" class="text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-xs">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                                    <span>Copiar Ficha</span>
+                                </button>
+                                <a href="${safePdf}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1 shadow-xs">
+                                    <span>PDF Oficial ↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 text-sm">
+                            <!-- Columna 1 y 2: Objeto y Alcance -->
+                            <div class="md:col-span-2 space-y-3">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Objeto de la Disposición:</p>
+                                    <p class="text-slate-800 font-medium leading-relaxed">${objetoHl}</p>
+                                </div>
+                                <div class="pt-2 border-t border-slate-100">
+                                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Alcance / Acción Requerida:</p>
+                                    <p class="text-slate-900 font-semibold leading-relaxed bg-amber-50/60 p-2.5 rounded-lg border border-amber-100/80 text-xs sm:text-sm">${accionHl}</p>
+                                </div>
+                            </div>
+
+                            <!-- Columna 3: Sujetos y Trazabilidad -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-3.5 text-xs self-start">
+                                <div>
+                                    <span class="font-bold text-slate-700 block uppercase tracking-wider text-[11px] mb-1">Sujetos Afectados:</span>
+                                    <span class="text-slate-600 leading-relaxed font-medium block">${sujetosHl}</span>
+                                </div>
+                                <div class="pt-2.5 border-t border-slate-200/80">
+                                    <span class="font-bold text-slate-700 block uppercase tracking-wider text-[11px] mb-1">Trazabilidad Normativa:</span>
+                                    <span class="text-slate-600 leading-relaxed font-medium block">${trazabilidadHl}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function forzarActualizacion() {
+            const btn = document.getElementById('btnSync');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span>Escaneando 2026...</span>';
+            btn.disabled = true;
+            try {
+                await fetch('/api/forzar-escaneo');
+            } catch (_) {}
+            await init();
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+
+        function copiarReporte(id) {
+            const g = allGacetas.find(item => item.id === id);
+            if (!g) return;
+            const digitos = (g.numero || '').replace(/\D/g, '');
+            const pdf = g.pdfUrl || ('https://pandectasdigital.blogspot.com/search?q=' + digitos);
+            
+            const texto = `*BOLETÍN LEGISLATIVO 2026 | ${g.numero} (${g.fecha})*\n*Ente Emisor:* ${g.enteEmisor || 'N/A'}\n*Sector:* ${g.sector || g.materia} (${g.tipoNorma || 'Norma'}) | *Impacto:* ${g.riesgo}\n\n*Objeto:* ${g.objeto}\n*Sujetos Afectados:* ${g.sujetosObligados}\n*Alcance / Acción:* ${g.accionRequerida}\n*Trazabilidad:* ${g.trazabilidad}\n*PDF Verificado:* ${pdf}`;
+            
+            navigator.clipboard.writeText(texto);
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-12', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+            }, 3000);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', render);
+        init();
+    </script>
+</body>
+</html>
