@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor Legal Venezuela | Gacetas Oficiales 2026</title>
+    <title>Monitor Legal Venezuela 2026 | Inteligencia Jurídica y Sectorial</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
-    <!-- Encabezado con candado legislativo 2026 -->
+    <!-- Encabezado con Inteligencia Sectorial 2026 -->
     <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-3.5">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
@@ -31,7 +31,7 @@
                         <h1 class="text-xl font-bold tracking-tight">Monitor Legal Venezuela</h1>
                         <span class="text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/60 px-2.5 py-0.5 rounded-full shadow-xs">Año 2026</span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-0.5">Seguimiento Legislativo Integral 2026, Cumplimiento Normativo y Trazabilidad</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Inteligencia Legislativa Sectorial • Petróleo, Minería, Eléctrico, Tributario y Laboral</p>
                 </div>
                 <div class="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
                     <button onclick="forzarActualizacion()" id="btnSync" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
@@ -41,7 +41,7 @@
                 </div>
             </div>
             
-            <!-- Filtros dinámicos generados según las materias detectadas -->
+            <!-- Filtros dinámicos generados por Sectores Estratégicos -->
             <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 overflow-x-auto" id="materiaFilters"></div>
         </div>
     </header>
@@ -50,7 +50,7 @@
         <!-- Barra de búsqueda y contador -->
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="relative w-full sm:w-96">
-                <input type="text" id="searchInput" placeholder="Buscar por N° de Gaceta, ley, materia, obligación o sujeto..." 
+                <input type="text" id="searchInput" placeholder="Buscar por N° de Gaceta, sector, ente emisor o ley..." 
                     class="w-full pl-9 pr-8 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 transition">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -58,7 +58,7 @@
                 <button id="btnClearSearch" onclick="limpiarBusqueda()" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs font-bold p-0.5">✕</button>
             </div>
             <div class="text-xs text-slate-500 whitespace-nowrap self-end sm:self-auto">
-                Mostrando <span id="countDisplay" class="font-bold text-slate-900 font-mono text-sm">0</span> disposiciones vigentes de 2026
+                Mostrando <span id="countDisplay" class="font-bold text-slate-900 font-mono text-sm">0</span> disposiciones sectoriales de 2026
             </div>
         </div>
 
@@ -69,7 +69,7 @@
     <!-- Pie de página -->
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <p>Monitor Legal Venezuela 2026 • Inteligencia Legislativa Integral</p>
+            <p>Monitor Legal Venezuela 2026 • Inteligencia Legislativa y Rastreo Sectorial</p>
             <p class="text-slate-400">Publicaciones de 2026 enlazadas a repositorios jurídicos sin bloqueos</p>
         </div>
     </footer>
@@ -83,7 +83,7 @@
     <script>
         const ANIO_OBJETIVO = '2026';
         let allGacetas = [];
-        let currentMateria = 'TODAS';
+        let currentSector = 'TODOS';
 
         // Normalizador universal de texto (remueve tildes, mayúsculas y puntos numéricos)
         function normalizar(texto) {
@@ -153,17 +153,17 @@
 
         function buildDynamicFilters() {
             const container = document.getElementById('materiaFilters');
-            const materias = ['TODAS', ...new Set(allGacetas.map(g => g.materia).filter(Boolean))];
+            const sectoresDetectados = ['TODOS', ...new Set(allGacetas.map(g => g.sector || g.materia).filter(Boolean))];
             
-            container.innerHTML = materias.map(m => {
-                const active = m === currentMateria;
-                const label = m === 'TODAS' ? 'Todas las Materias' : m;
-                return `<button onclick="setMateria('${m}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg transition whitespace-nowrap ${active ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-400/40' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}">${label}</button>`;
+            container.innerHTML = sectoresDetectados.map(s => {
+                const active = s === currentSector;
+                const label = s === 'TODOS' ? 'Todos los Sectores' : s;
+                return `<button onclick="setSector('${s}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg transition whitespace-nowrap ${active ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-400/40' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}">${label}</button>`;
             }).join('');
         }
 
-        function setMateria(materia) {
-            currentMateria = materia;
+        function setSector(sector) {
+            currentSector = sector;
             buildDynamicFilters();
             render();
         }
@@ -195,12 +195,15 @@
             const container = document.getElementById('gacetasContainer');
             
             const filtered = allGacetas.filter(g => {
-                const matchMateria = currentMateria === 'TODAS' || g.materia === currentMateria;
+                const sectorItem = g.sector || g.materia;
+                const matchSector = currentSector === 'TODOS' || sectorItem === currentSector;
                 
-                if (tokens.length === 0) return matchMateria;
+                if (tokens.length === 0) return matchSector;
 
                 const textoCompleto = normalizar([
                     g.numero,
+                    g.enteEmisor,
+                    g.sector,
                     g.materia,
                     g.tipoNorma,
                     g.riesgo,
@@ -212,7 +215,7 @@
 
                 // Búsqueda inteligente: todos los tokens ingresados deben coincidir
                 const matchQuery = tokens.every(token => textoCompleto.includes(token));
-                return matchMateria && matchQuery;
+                return matchSector && matchQuery;
             });
 
             document.getElementById('countDisplay').textContent = filtered.length;
@@ -221,9 +224,9 @@
                 container.innerHTML = `
                     <div class="bg-white p-12 rounded-xl border border-slate-200 text-center shadow-sm">
                         <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <p class="font-bold text-slate-800 text-base">No se encontraron disposiciones de 2026 para esta búsqueda.</p>
-                        <p class="text-xs text-slate-400 mt-1">Prueba con términos como: <span class="font-mono text-slate-600 font-semibold">seniat, 43018, bcv, arancel, saime, pension, igtf</span></p>
-                        <button onclick="limpiarBusqueda(); setMateria('TODAS');" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow">
+                        <p class="font-bold text-slate-800 text-base">No se encontraron disposiciones para esta búsqueda.</p>
+                        <p class="text-xs text-slate-400 mt-1">Prueba con sectores o entes como: <span class="font-mono text-slate-600 font-semibold">petroleo, seniat, electrico, bcv, mineria, saime, 43018</span></p>
+                        <button onclick="limpiarBusqueda(); setSector('TODOS');" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow">
                             ✕ Ver todas las disposiciones de 2026
                         </button>
                     </div>
@@ -233,6 +236,8 @@
 
             container.innerHTML = filtered.map(g => {
                 const numeroHl = resaltar(g.numero, rawTokens);
+                const enteHl = resaltar(g.enteEmisor || 'Órgano Emisor', rawTokens);
+                const sectorHl = resaltar(g.sector || g.materia, rawTokens);
                 const objetoHl = resaltar(g.objeto, rawTokens);
                 const accionHl = resaltar(g.accionRequerida, rawTokens);
                 const sujetosHl = resaltar(g.sujetosObligados, rawTokens);
@@ -250,8 +255,17 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-base font-bold text-slate-900 font-mono tracking-tight">${numeroHl}</span>
                                 <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md font-mono">${g.fecha}</span>
-                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-white shadow-xs">${g.materia}</span>
+                                
+                                <!-- Ente Emisor -->
+                                ${g.enteEmisor ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1">🏛️ ${enteHl}</span>` : ''}
+
+                                <!-- Sector Estratégico -->
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-white shadow-xs">${sectorHl}</span>
+                                
+                                <!-- Tipo de Norma -->
                                 ${g.tipoNorma ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/60">${g.tipoNorma}</span>` : ''}
+                                
+                                <!-- Nivel de Impacto / Riesgo -->
                                 <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${getRiesgoBadge(g.riesgo)}">Impacto ${g.riesgo}</span>
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
@@ -314,7 +328,7 @@
             const digitos = (g.numero || '').replace(/\D/g, '');
             const pdf = g.pdfUrl || ('https://pandectasdigital.blogspot.com/search?q=' + digitos);
             
-            const texto = `*BOLETÍN LEGISLATIVO 2026 | ${g.numero} (${g.fecha})*\n*Materia:* ${g.materia} (${g.tipoNorma || 'Norma'}) | *Impacto:* ${g.riesgo}\n\n*Objeto:* ${g.objeto}\n*Sujetos Afectados:* ${g.sujetosObligados}\n*Alcance / Acción:* ${g.accionRequerida}\n*Trazabilidad:* ${g.trazabilidad}\n*PDF Verificado:* ${pdf}`;
+            const texto = `*BOLETÍN LEGISLATIVO 2026 | ${g.numero} (${g.fecha})*\n*Ente Emisor:* ${g.enteEmisor || 'N/A'}\n*Sector:* ${g.sector || g.materia} (${g.tipoNorma || 'Norma'}) | *Impacto:* ${g.riesgo}\n\n*Objeto:* ${g.objeto}\n*Sujetos Afectados:* ${g.sujetosObligados}\n*Alcance / Acción:* ${g.accionRequerida}\n*Trazabilidad:* ${g.trazabilidad}\n*PDF Verificado:* ${pdf}`;
             
             navigator.clipboard.writeText(texto);
             const toast = document.getElementById('toast');
