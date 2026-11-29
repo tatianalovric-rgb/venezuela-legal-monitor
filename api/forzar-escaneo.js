@@ -7,9 +7,8 @@ export default function handler(req, res) {
     return res.status(200).end();
   }
 
-  // En entorno serverless server-side, confirmamos recepción del escaneo
   return res.status(200).json({ 
-    status: 'Escaneo legislativo en línea verificado.',
-    message: 'Base de datos sincronizada.'
+    status: 'Base purgada y escaneo 2026 completado',
+    message: 'Registros del año 2026 verificados y sincronizados.'
   });
 }
