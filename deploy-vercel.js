@@ -10,9 +10,12 @@ const token = process.env.VERCEL_TOKEN || (fs.existsSync(path.join(__dirname, '.
 async function deploy() {
   console.log('1. Preparando archivos para Vercel...');
   const indexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
-  const liveNews = fs.readFileSync(path.join(__dirname, 'public', 'live-news.json'), 'utf8');
+  const gacetasDb = fs.readFileSync(path.join(__dirname, 'gacetas_db.json'), 'utf8');
   const vercelJson = fs.readFileSync(path.join(__dirname, 'vercel.json'), 'utf8');
   const apiMonitor = fs.readFileSync(path.join(__dirname, 'api', 'monitor-legal.js'), 'utf8');
+  const apiEscaneo = fs.existsSync(path.join(__dirname, 'api', 'forzar-escaneo.js'))
+    ? fs.readFileSync(path.join(__dirname, 'api', 'forzar-escaneo.js'), 'utf8')
+    : '';
 
   const body = {
     name: 'venezuela-legal-monitor',
@@ -20,10 +23,11 @@ async function deploy() {
     files: [
       { file: 'index.html', data: indexHtml },
       { file: 'public/index.html', data: indexHtml },
-      { file: 'public/live-news.json', data: liveNews },
-      { file: 'live-news.json', data: liveNews },
+      { file: 'gacetas_db.json', data: gacetasDb },
+      { file: 'public/gacetas_db.json', data: gacetasDb },
       { file: 'vercel.json', data: vercelJson },
-      { file: 'api/monitor-legal.js', data: apiMonitor }
+      { file: 'api/monitor-legal.js', data: apiMonitor },
+      ...(apiEscaneo ? [{ file: 'api/forzar-escaneo.js', data: apiEscaneo }] : [])
     ],
     projectSettings: {
       framework: null
@@ -46,18 +50,30 @@ async function deploy() {
   console.log('Deploy URL:', data.url);
   console.log('Alias:', data.alias);
 
-  // Asegurar alias de producción
+  // Asegurar alias de producción esperando a que el deployment esté READY
   if (data.id) {
-    const aliasRes = await fetch(`https://api.vercel.com/v2/deployments/${data.id}/aliases`, {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + token,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ alias: 'venezuela-legal-monitor.vercel.app' })
-    });
-    const aliasData = await aliasRes.json();
-    console.log('Assigned Alias Result:', aliasData);
+    console.log('Esperando a que el deployment esté READY...');
+    for (let i = 0; i < 15; i++) {
+      const poll = await fetch(`https://api.vercel.com/v13/deployments/${data.id}`, {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      const pollData = await poll.json();
+      console.log(`Estado actual: ${pollData.readyState}`);
+      if (pollData.readyState === 'READY') {
+        const aliasRes = await fetch(`https://api.vercel.com/v2/deployments/${data.id}/aliases`, {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ alias: 'venezuela-legal-monitor.vercel.app' })
+        });
+        const aliasData = await aliasRes.json();
+        console.log('Assigned Alias Result:', aliasData);
+        break;
+      }
+      await new Promise(r => setTimeout(r, 2000));
+    }
   }
 
   // Asegurar ssoProtection null

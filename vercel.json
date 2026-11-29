@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/api/monitor-legal", "destination": "/api/monitor-legal" },
+    { "source": "/api/forzar-escaneo", "destination": "/api/forzar-escaneo" },
+    { "source": "/gacetas_db.json", "destination": "/public/gacetas_db.json" },
     { "source": "/live-news.json", "destination": "/public/live-news.json" },
     { "source": "/(.*)", "destination": "/public/index.html" }
   ]
